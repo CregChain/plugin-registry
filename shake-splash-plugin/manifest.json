@@ -1,0 +1,15 @@
+{
+  "id": "community.shake-splash",
+  "name": "摇一摇开屏",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "kind": "feature",
+  "entry": "dist/index.js",
+  "styles": ["dist/index.css"],
+  "minAppVersion": "0.15.0",
+  "author": "Orahako Community",
+  "categories": ["redshitone"],
+  "description": "保持原版启动加载界面并延迟至 5 秒，叠加经典摇一摇提示动画；5 秒内摇一摇（灵敏度 3°）或点击屏幕即随机打开指定网页，无操作则正常进入应用。",
+  "inject": ["slots", "router"],
+  "providerIndependent": true
+}

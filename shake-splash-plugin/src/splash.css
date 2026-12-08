@@ -1,0 +1,564 @@
+/* ==========================================================================
+ * Orahako Shake Splash Plugin
+ * Keeps Orahako's original Bad Apple BootSplash intact while overlaying
+ * a pure CSS/SVG shake-to-jump splash prompt (no external/ad images).
+ * ========================================================================== */
+
+.ss-splash {
+  --ss-paper: #ffffff;
+  --ss-ink: #0a0a0a;
+  --ss-pill-bg: rgba(18, 18, 22, 0.84);
+  --ss-pill-border: rgba(255, 255, 255, 0.14);
+  --ss-pill-text: #ffffff;
+  --ss-pill-sub: rgba(255, 255, 255, 0.72);
+  --ss-pill-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.28), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
+  --ss-badge-bg: rgba(18, 18, 22, 0.72);
+  --ss-badge-border: rgba(255, 255, 255, 0.16);
+  --ss-badge-text: #ffffff;
+  --ss-accent: rgba(255, 255, 255, 0.94);
+
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  padding: 32px;
+  color: var(--ss-ink);
+  background: var(--ss-paper);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  opacity: 1;
+  transition: opacity 180ms ease-out;
+  will-change: opacity;
+}
+
+.ss-splash[data-theme="dark"] {
+  --ss-paper: #0a0a0a;
+  --ss-ink: #ffffff;
+  --ss-pill-bg: rgba(34, 34, 40, 0.86);
+  --ss-pill-border: rgba(255, 255, 255, 0.18);
+  --ss-pill-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.65), 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+  --ss-badge-bg: rgba(38, 38, 44, 0.82);
+  --ss-badge-border: rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  .ss-splash:not([data-theme="light"]) {
+    --ss-paper: #0a0a0a;
+    --ss-ink: #ffffff;
+    --ss-pill-bg: rgba(34, 34, 40, 0.86);
+    --ss-pill-border: rgba(255, 255, 255, 0.18);
+    --ss-pill-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.65), 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+    --ss-badge-bg: rgba(38, 38, 44, 0.82);
+    --ss-badge-border: rgba(255, 255, 255, 0.18);
+  }
+}
+
+.ss-splash-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Original Orahako BootSplash artwork ---------- */
+
+.ss-content {
+  width: min(70vw, 240px);
+  pointer-events: none;
+}
+
+.ss-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  color: var(--ss-ink);
+  contain: layout style;
+}
+
+.ss-artwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ss-flyer {
+  position: absolute;
+  left: 21%;
+  top: 28.5%;
+  width: 58%;
+  aspect-ratio: 240 / 133;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: ss-flight-float 1.8s infinite;
+}
+
+.ss-flyer-row {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: ss-flight-rows 1.8s steps(6, end) infinite;
+}
+
+.ss-flyer-sprite {
+  display: block;
+  width: 500%;
+  height: 600%;
+  max-width: none;
+  max-height: none;
+  user-select: none;
+  filter: invert(1);
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: ss-flight-cols 0.3s steps(5, end) infinite;
+}
+
+.ss-splash[data-theme="dark"] .ss-flyer-sprite {
+  filter: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ss-splash:not([data-theme="light"]) .ss-flyer-sprite {
+    filter: none;
+  }
+}
+
+.ss-speed-track {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  animation: ss-speed-line 0.9s linear infinite;
+}
+
+.ss-speed-bar {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+.ss-sparkle {
+  position: absolute;
+  aspect-ratio: 1;
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  animation: ss-sparkle-trail 1.2s ease-in-out infinite;
+}
+
+.ss-sparkle-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes ss-flight-float {
+  0%,
+  100% {
+    transform: translate3d(2.8%, -0.9%, 0);
+    animation-timing-function: ease-out;
+  }
+  25% {
+    transform: translate3d(-0.2%, -6.2%, 0);
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: translate3d(-1.2%, -0.8%, 0);
+    animation-timing-function: ease-out;
+  }
+  75% {
+    transform: translate3d(-1%, 7.6%, 0);
+    animation-timing-function: ease-in;
+  }
+}
+
+@keyframes ss-flight-rows {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -600%, 0);
+  }
+}
+
+@keyframes ss-flight-cols {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes ss-speed-line {
+  0% {
+    opacity: 0;
+    transform: translate3d(-25%, 0, 0);
+  }
+  15%,
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(108.33%, 0, 0);
+  }
+}
+
+@keyframes ss-sparkle-trail {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-6px, -4px, 0) scale(0.4);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.45;
+    transform: translate3d(5px, 4px, 0) scale(1);
+  }
+}
+
+/* ---------- Top-right 5s countdown pill ---------- */
+
+.ss-countdown {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: calc(env(safe-area-inset-right, 0px) + 16px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--ss-badge-border);
+  background: var(--ss-badge-bg);
+  color: var(--ss-badge-text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.ss-countdown-ring {
+  width: 16px;
+  height: 16px;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.ss-countdown-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2;
+}
+
+.ss-countdown-progress {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 37.7;
+  stroke-dashoffset: 0;
+  animation: ss-ring-drain var(--ss-duration, 5000ms) linear forwards;
+}
+
+.ss-countdown-num {
+  font-variant-numeric: tabular-nums;
+  min-width: 1.4em;
+  text-align: center;
+}
+
+@keyframes ss-ring-drain {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 37.7;
+  }
+}
+
+/* ---------- Bottom shake-to-jump animated prompt ---------- */
+
+.ss-prompt-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 42px);
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+  animation: ss-dock-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ss-dock-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* Circular animated phone-shake emblem */
+.ss-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  background: var(--ss-pill-bg);
+  border: 1px solid var(--ss-pill-border);
+  box-shadow: var(--ss-pill-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.ss-ripple {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ss-ink);
+  opacity: 0;
+  pointer-events: none;
+  animation: ss-ripple-out 1.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.ss-ripple-delay {
+  animation-delay: 0.9s;
+}
+
+@keyframes ss-ripple-out {
+  0% {
+    opacity: 0.34;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.62);
+  }
+}
+
+.ss-shake-svg {
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+  color: var(--ss-accent);
+}
+
+.ss-phone-group {
+  transform-box: fill-box;
+  transform-origin: 50% 62%;
+  animation: ss-phone-rock 1.35s ease-in-out infinite;
+}
+
+.ss-wave-left {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: ss-wave-pulse-left 1.35s ease-in-out infinite;
+}
+
+.ss-wave-right {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: ss-wave-pulse-right 1.35s ease-in-out infinite;
+}
+
+@keyframes ss-phone-rock {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  12% {
+    transform: rotate(-22deg);
+  }
+  26% {
+    transform: rotate(20deg);
+  }
+  40% {
+    transform: rotate(-16deg);
+  }
+  52% {
+    transform: rotate(12deg);
+  }
+  64% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ss-wave-pulse-left {
+  0%,
+  64%,
+  100% {
+    opacity: 0.18;
+    transform: translateX(0) scale(0.92);
+  }
+  14%,
+  40% {
+    opacity: 1;
+    transform: translateX(-2px) scale(1.06);
+  }
+  28% {
+    opacity: 0.35;
+    transform: translateX(0) scale(0.96);
+  }
+}
+
+@keyframes ss-wave-pulse-right {
+  0%,
+  64%,
+  100% {
+    opacity: 0.18;
+    transform: translateX(0) scale(0.92);
+  }
+  26%,
+  52% {
+    opacity: 1;
+    transform: translateX(2px) scale(1.06);
+  }
+  14%,
+  40% {
+    opacity: 0.35;
+    transform: translateX(0) scale(0.96);
+  }
+}
+
+/* Frosted capsule bar with shimmer sweep */
+.ss-capsule {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--ss-pill-border);
+  background: var(--ss-pill-bg);
+  color: var(--ss-pill-text);
+  box-shadow: var(--ss-pill-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+  transition: transform 120ms ease;
+}
+
+.ss-splash:active .ss-capsule {
+  transform: scale(0.97);
+}
+
+.ss-capsule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: ss-shimmer 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ss-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.ss-capsule-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.ss-capsule-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+.ss-capsule-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--ss-pill-sub);
+  line-height: 1.25;
+}
+
+.ss-chevron {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  animation: ss-chevron-nudge 1.2s ease-in-out infinite;
+}
+
+@keyframes ss-chevron-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+}
+
+.ss-splash-triggered .ss-emblem {
+  transform: scale(1.06);
+  transition: transform 140ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-splash,
+  .ss-prompt-dock {
+    transition: none;
+    animation: none;
+  }
+
+  .ss-flyer,
+  .ss-flyer-row,
+  .ss-flyer-sprite,
+  .ss-speed-track,
+  .ss-sparkle,
+  .ss-ripple,
+  .ss-phone-group,
+  .ss-wave-left,
+  .ss-wave-right,
+  .ss-capsule::after,
+  .ss-chevron {
+    animation: none;
+  }
+}
