@@ -1,0 +1,33 @@
+{
+  "id": "community.shake-splash",
+  "name": "摇一摇开屏",
+  "summary": "保持原版启动加载界面并延迟至 5 秒，叠加经典摇一摇提示动画；5 秒内摇一摇（灵敏度 3°）或点击屏幕即随机打开指定网页，无操作则正常进入应用。",
+  "author": "CregChain",
+  "homepage": "https://github.com/CregChain/orahako-shake-splash",
+  "categories": [
+    "redshitone"
+  ],
+  "repository": "CregChain/orahako-shake-splash",
+  "trust": "verified",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "inject": [
+        "slots",
+        "router"
+      ],
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.shake-splash/1.0.0.zip",
+      "sha256": "4f7ab688b45e4a39ed154d81bd9e97ebca33ff9c8798563a10074bedaa950eb7",
+      "size": 37581,
+      "publishedAt": "2026-12-08T13:24:13Z",
+      "changelog": "首个正式版：保持原版启动加载界面并延迟至 5 秒，叠加纯 CSS/SVG 摇一摇动画提示，5 秒内 3° 摇一摇或点击屏幕随机打开浏览器跳转目标网页。",
+      "sourceRef": "d6aa53496caaa5e2d7fa5765da974ec9ad49237e"
+    }
+  ]
+}
