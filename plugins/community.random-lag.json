@@ -1,0 +1,34 @@
+{
+  "id": "community.random-lag",
+  "name": "随机卡顿",
+  "summary": "检测到进入任何新功能或切换页面时，随机冻结界面并屏蔽交互 1~3 秒，体验原汁原味的丝滑卡顿。",
+  "author": "CregChain",
+  "homepage": "https://github.com/CregChain/CregChain-orahako-random-stuck",
+  "categories": [
+    "redshitone"
+  ],
+  "repository": "CregChain/CregChain-orahako-random-stuck",
+  "trust": "verified",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "inject": [
+        "slots",
+        "router",
+        "navigation"
+      ],
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.random-lag/1.0.0.zip",
+      "sha256": "8504bfe843465d31e90b35ec5978704dd32b2aa48f1f12aa48dac046c74a1475",
+      "size": 2329,
+      "publishedAt": "2026-12-09T16:09:46Z",
+      "changelog": "首个正式版：检测到切换进入任意新功能或页面时，随机冻结界面并屏蔽交互 1~3 秒，结束后立即切入目标页面，不占 CPU、无 ANR 风险。",
+      "sourceRef": "af6c29df5cf78e8342c9982dd0332915dbf08d4f"
+    }
+  ]
+}
