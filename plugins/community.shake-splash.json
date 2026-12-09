@@ -1,7 +1,7 @@
 {
   "id": "community.shake-splash",
   "name": "摇一摇开屏",
-  "summary": "保持原版启动加载界面并延迟至 5 秒，叠加经典摇一摇提示动画；5 秒内摇一摇（灵敏度 3°）或点击屏幕即随机打开指定网页，无操作则正常进入应用。",
+  "summary": "启动时播放 5 秒开屏视频背景动画，叠加经典摇一摇提示动画；5 秒内摇一摇（灵敏度 3°）或点击屏幕即随机打开指定网页，无操作则正常进入应用。",
   "author": "CregChain",
   "homepage": "https://github.com/CregChain/orahako-shake-splash",
   "categories": [
@@ -10,6 +10,26 @@
   "repository": "CregChain/orahako-shake-splash",
   "trust": "verified",
   "versions": [
+    {
+      "version": "1.1.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "inject": [
+        "slots",
+        "router",
+        "assets"
+      ],
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.shake-splash/1.1.0.zip",
+      "sha256": "3fe688e00e56dfeca01c91c93b8e0ee4ae89bfd51e381d9df07644e17a3e3058",
+      "size": 2512693,
+      "publishedAt": "2026-12-09T12:29:09Z",
+      "changelog": "新增内置 5 秒开屏视频背景动画（经由 assets 服务加载并封装为 video/mp4 静音自动播放，竖屏铺满、宽屏完整展示），视频解码前以原版启动动画兜底，完整保留 5 秒窗口内 3° 摇一摇或点击随机跳转浏览器能力。",
+      "sourceRef": "b9cc46747aac777ed3e118620b06510a1e376ad6"
+    },
     {
       "version": "1.0.0",
       "apiVersion": 1,
