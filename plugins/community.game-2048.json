@@ -1,0 +1,34 @@
+{
+  "id": "community.game-2048",
+  "name": "2048",
+  "summary": "经典 2048 益智小游戏：支持触屏滑动与方向键/WASD 操作、撤回上一步、最高分与对局进度本地自动保存、无尽模式及 Android 触觉反馈。",
+  "author": "CregChain",
+  "homepage": "https://github.com/CregChain/Orahako-plugin-2048",
+  "categories": [
+    "toybox"
+  ],
+  "repository": "CregChain/Orahako-plugin-2048",
+  "trust": "verified",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "minAppVersion": "0.15.0",
+      "inject": [
+        "ui",
+        "i18n",
+        "storage"
+      ],
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.game-2048/1.0.0.zip",
+      "sha256": "52e14056785af118f719925f0354fa5ac6a7135651ff7a28ada1ce9ff23a59ed",
+      "size": 7875,
+      "publishedAt": "2026-12-13T10:02:45Z",
+      "changelog": "首个正式版：经典 4×4 2048 益智小游戏，支持触屏滑动与方向键/WASD 操作、最多 20 步撤回、最高分与对局进度自动存档、2048 达标后无尽模式及 Android 语义触觉反馈，原生适配亮/暗色主题。",
+      "sourceRef": "b27c04bdf8e33f0b60bb2a30634f274449367b3f"
+    }
+  ]
+}
