@@ -23,11 +23,11 @@
         "*"
       ],
       "zipUrl": "https://orahako-cdn.uwen.me/plugins/community.tetris-pvp/1.0.0.zip",
-      "sha256": "e735b0b6010522a70d030dd9db05d51a53a2f1cbe310b0108e47d0cde6d2305f",
-      "size": 19528,
-      "publishedAt": "2026-12-15T14:33:44Z",
+      "sha256": "743f07c8a2985ad50ef5dda55685dd61d1c1f1878d1ebbf44034723190b7711c",
+      "size": 19509,
+      "publishedAt": "2026-12-15T14:41:49Z",
       "changelog": "首个正式版：参照 TETR.IO 规则的俄罗斯方块插件，支持 SRS+ 旋转/180° 旋转/3-Corner T-Spin/B2B/连击乘数/All Clear +10/垃圾行 1:1 抵消与单次 8 行上限，内置零服务器 WebRTC P2P 双人实时对战（含对手实时小棋盘）及经典无尽与 40L 竞速单人模式。",
-      "sourceRef": "06c4645fd05c31772c176ce6213506db5f474014"
+      "sourceRef": "275711380d863123af5d0f218970851808db9057"
     }
   ]
 }
